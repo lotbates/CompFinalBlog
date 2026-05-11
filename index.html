@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Cello — Final Project Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf9f6;
+      --text: #1a1916;
+      --muted: #6b6860;
+      --accent: #c24a14;
+      --border: #e0ddd6;
+      --code-bg: #f0ede6;
+      --mono: 'Space Mono', monospace;
+      --serif: 'Lora', Georgia, serif;
+      --sans: 'Outfit', sans-serif;
+    }
+
+    body {
+      font-family: var(--serif);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .site-header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .site-header span {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .site-header a {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    .hero {
+      background: #1a1916;
+      color: #f0ede4;
+      padding: 64px 24px 52px;
+    }
+
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #c24a14;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero p.lede {
+      font-size: 1.1rem;
+      color: #a09c92;
+      line-height: 1.7;
+      max-width: 620px;
+    }
+
+    .hero-meta {
+      margin-top: 28px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #555;
+      letter-spacing: .08em;
+    }
+
+    .body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 52px 24px 80px;
+    }
+
+    p {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 2.8rem 0 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 2rem 0 .6rem;
+    }
+
+    code, .code-inline {
+      font-family: var(--mono);
+      font-size: .83rem;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: #7a3010;
+    }
+
+    .callout {
+      background: var(--code-bg);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      margin: 2rem 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .callout p {
+      margin: 0;
+      font-style: italic;
+      color: #3a3830;
+    }
+
+    pre {
+      background: #1a1916;
+      color: #d4cfc4;
+      font-family: var(--mono);
+      font-size: .82rem;
+      padding: 20px;
+      border-radius: 5px;
+      overflow-x: auto;
+      margin: 1.5rem 0 2rem;
+      line-height: 1.65;
+    }
+
+    pre .kw { color: #d95f2a; }
+    pre .fn { color: #f0c040; }
+    pre .cm { color: #555; font-style: italic; }
+    pre .str { color: #2dcc70; }
+    pre .num { color: #9fd0ff; }
+
+    .op-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-family: var(--sans);
+    }
+
+    .op-table th {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-bottom: 2px solid var(--border);
+      text-align: left;
+      vertical-align: bottom;
+    }
+
+    .op-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: .93rem;
+      vertical-align: top;
+    }
+
+    .op-table tr:last-child td { border: none; }
+    .op-name { font-family: var(--mono); font-weight: 700; color: var(--accent); }
+    .op-math { font-family: var(--mono); font-size: .82rem; color: #555; }
+
+    .music-ex {
+      font-family: var(--mono);
+      font-size: .88rem;
+      background: #1a1916;
+      color: #d4cfc4;
+      padding: 14px 18px;
+      border-radius: 4px;
+      margin: 1.2rem 0;
+      letter-spacing: .04em;
+    }
+
+    .music-ex .op-tag { color: #d95f2a; margin-right: 10px; }
+    .music-ex .notes { color: #f0c040; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      max-width: 720px;
+      margin: 0 auto;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .06em;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      .site-header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero h1 { font-size: 2rem; }
+      .op-table { font-size: .86rem; }
+      .op-table th, .op-table td { padding: 8px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <span>COMS 3430 · Computational Sound · Final Project Blog</span>
+      <a href="https://lotbates.github.io/CompSoundFinal/">← Back to Cello App</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">Final Project · WebAudio Physical Modeling</span>
+      <h1>Interactive Cello</h1>
+      <p class="lede">A browser-based string instrument studio for exploring how plucking, bowing, articulation, vibrato, and resonant filtering can make a WebAudio model feel more like an instrument than a synthesizer preset.</p>
+      <div class="hero-meta">Spring 2026 &nbsp;·&nbsp; COMS 3430 &nbsp;·&nbsp; Computational Sound</div>
+    </div>
+  </div>
+
+  <div class="body">
+    <p>A cello is not just a pitch generator. It is a system of strings, bow pressure, resonant wood, finger placement, articulation, and small instabilities that make the sound feel alive.</p>
+
+    <p>Building this project helped me think about instrument synthesis less as “make an oscillator sound like a cello” and more as “design a playable model where musical controls map onto sound-producing behavior.”</p>
+
+    <h2>What I Built</h2>
+    <p>For my final project, I built an interactive cello studio in the browser. The app lets a user choose one of the four cello strings — C, G, D, or A — select a left-hand position, choose a note, and perform it either as a plucked note or as a bowed note. In bow mode, the user can select different bow strokes, including détaché, legato, staccato, portato, spiccato, martelé, and tremolo. There are also controls for dynamics and vibrato, along with keyboard shortcuts so the page can be played more like an instrument than a static sound demo.</p>
+
+    <p>The main design goal was not perfect physical accuracy. A real cello involves nonlinear bow-string interaction, body modes, bridge coupling, performer technique, and room acoustics. My goal was to create a convincing computational sketch of those behaviors using WebAudio primitives: oscillators, buffers, gain envelopes, filters, LFOs, and SVG animation.</p>
+
+    <p>The core layers of the instrument are shown below:</p>
+
+    <table class="op-table">
+      <tr><th>Layer</th><th>Implementation</th><th>Design Purpose</th></tr>
+      <tr>
+        <td><span class="op-name">Pitch</span></td>
+        <td><span class="op-math">string + position + finger offset</span></td>
+        <td>Models notes as cello-specific fingerings rather than an abstract keyboard.</td>
+      </tr>
+      <tr>
+        <td><span class="op-name">Pluck</span></td>
+        <td><span class="op-math">Karplus-Strong delay buffer</span></td>
+        <td>Creates a decaying pizzicato sound from filtered noise feedback.</td>
+      </tr>
+      <tr>
+        <td><span class="op-name">Bow</span></td>
+        <td><span class="op-math">detuned saws + sine sub + filtered noise</span></td>
+        <td>Creates a sustained, friction-based tone with harmonic richness.</td>
+      </tr>
+      <tr>
+        <td><span class="op-name">Body</span></td>
+        <td><span class="op-math">peaking filters + lowpass shaping</span></td>
+        <td>Adds resonant color so the sound is less like a raw oscillator.</td>
+      </tr>
+      <tr>
+        <td><span class="op-name">Gesture</span></td>
+        <td><span class="op-math">ADSR, tremolo LFO, SVG motion</span></td>
+        <td>Connects musical articulation to amplitude and visual feedback.</td>
+      </tr>
+    </table>
+
+    <h2>Mapping the Cello as a Playable Interface</h2>
+    <p>The first implementation choice was to organize the instrument around actual cello string tuning:</p>
+
+<pre><span class="kw">const</span> OPEN_MIDI = [<span class="num">36</span>, <span class="num">43</span>, <span class="num">50</span>, <span class="num">57</span>]; <span class="cm">// C2, G2, D3, A3</span>
+<span class="kw">const</span> OPEN_HZ = [<span class="num">65.41</span>, <span class="num">98.00</span>, <span class="num">146.83</span>, <span class="num">220.00</span>];
+<span class="kw">const</span> STR_NAMES = [<span class="str">'C'</span>, <span class="str">'G'</span>, <span class="str">'D'</span>, <span class="str">'A'</span>];</pre>
+
+    <p>This matters because the UI is not only selecting arbitrary notes. It is selecting notes through the physical logic of a string instrument. A note is determined by a string plus a left-hand position plus a finger offset. The position arrays encode that logic:</p>
+
+<pre><span class="kw">const</span> POS_OFF = [
+  [<span class="num">0</span>],
+  [<span class="num">0</span>, <span class="num">2</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">7</span>],
+  [<span class="num">2</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">7</span>, <span class="num">9</span>],
+  [<span class="num">5</span>, <span class="num">7</span>, <span class="num">9</span>, <span class="num">10</span>, <span class="num">12</span>],
+  [<span class="num">7</span>, <span class="num">9</span>, <span class="num">10</span>, <span class="num">12</span>, <span class="num">14</span>],
+  [<span class="num">12</span>, <span class="num">14</span>, <span class="num">16</span>, <span class="num">17</span>, <span class="num">19</span>],
+];</pre>
+
+    <p>That design makes the app feel more like an instrument model than a piano keyboard with a cello patch. The user is always thinking through a string, a position, and a note. This also made the visual interface clearer: the four strings are always visible, and the controls on the right update around the currently selected string and hand position.</p>
+
+    <h2>Pluck Mode: Karplus-Strong as Pizzicato</h2>
+    <p>For plucked notes, I used a Karplus-Strong style algorithm. This was the most direct physical-modeling part of the project. The basic idea is to fill a delay line with noise, then repeatedly average neighboring samples and feed the result back into the line. The delay length determines the pitch, and the feedback damping determines how quickly the tone decays.</p>
+
+<pre><span class="kw">const</span> n = <span class="fn">Math.max</span>(<span class="fn">Math.round</span>(sr / freq), <span class="num">2</span>);
+
+<span class="kw">const</span> dl = <span class="kw">new</span> <span class="fn">Float32Array</span>(n);
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i &lt; n; i++) {
+  dl[i] = <span class="fn">Math.random</span>() * <span class="num">2</span> - <span class="num">1</span>;
+}
+
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">1</span>; i &lt; n; i++) {
+  dl[i] = <span class="num">0.55</span> * dl[i] + <span class="num">0.45</span> * dl[i - <span class="num">1</span>];
+}</pre>
+
+    <p>The noise is pre-filtered so the attack is not too bright. Without that step, the pizzicato sound had the right decay shape, but it felt too synthetic and clicky. The damping is also adjusted slightly by string, so lower strings ring differently from higher strings.</p>
+
+    <p>The output then goes through a small cello-body-inspired filter chain:</p>
+
+<pre><span class="kw">const</span> bR = <span class="fn">mkBQ</span>(<span class="str">'peaking'</span>, <span class="num">265</span>, <span class="num">1.8</span>, <span class="num">7</span>);
+<span class="kw">const</span> aR = <span class="fn">mkBQ</span>(<span class="str">'peaking'</span>, <span class="num">510</span>, <span class="num">1.2</span>, <span class="num">3</span>);
+<span class="kw">const</span> lp = <span class="fn">mkBQ</span>(<span class="str">'lowpass'</span>, STR_LP[si] * <span class="num">1.8</span>, <span class="num">0.6</span>);</pre>
+
+    <p>This is where the sound becomes less like a generic plucked string and more like a cello. The Karplus-Strong algorithm gives the decaying string behavior, but the filters provide the impression of body resonance and string-dependent brightness.</p>
+
+    <h2>Bow Mode: Continuous Sound Instead of Decay</h2>
+    <p>Bowing required a different synthesis strategy. A plucked string naturally decays, but a bowed string is continuously re-excited by the bow. For this mode, I used a hybrid additive/subtractive model rather than Karplus-Strong.</p>
+
+    <p>The bowed tone is built from two slightly detuned sawtooth oscillators, a sine sub-oscillator, and filtered noise:</p>
+
+<pre><span class="kw">const</span> osc1 = <span class="fn">mkOsc</span>(<span class="str">'sawtooth'</span>, freq);
+<span class="kw">const</span> osc2 = <span class="fn">mkOsc</span>(<span class="str">'sawtooth'</span>, freq * <span class="num">1.0018</span>);
+<span class="kw">const</span> sub = <span class="fn">mkOsc</span>(<span class="str">'sine'</span>, freq);
+
+<span class="kw">const</span> noise = <span class="fn">mkNoise</span>();
+<span class="kw">const</span> nbp = <span class="fn">mkBQ</span>(<span class="str">'bandpass'</span>, freq * <span class="num">1.5</span>, <span class="num">12</span>);</pre>
+
+    <p>The sawtooth oscillators are useful because a bowed string has a rich harmonic structure. The slight detuning creates beating, which helps the sound avoid feeling static. The sine sub-oscillator adds warmth, especially on the lower strings. The filtered noise represents bow-hair and rosin texture. That noise layer is important because a perfectly clean oscillator sounds too electronic; the bow needs some friction.</p>
+
+    <div class="callout">
+      <p>The pluck model starts with noise and lets it decay. The bow model keeps injecting energy, so the main design problem becomes how to make the sustain feel unstable enough to be acoustic without becoming messy.</p>
+    </div>
+
+    <h2>Filtering as the Instrument Body</h2>
+    <p>The full bowed signal goes through a multi-stage filter chain:</p>
+
+<pre><span class="kw">const</span> hpf = <span class="fn">mkBQ</span>(<span class="str">'highpass'</span>, <span class="num">55</span>, <span class="num">0.5</span>);
+<span class="kw">const</span> bRes = <span class="fn">mkBQ</span>(<span class="str">'peaking'</span>, <span class="num">265</span>, <span class="num">2.2</span>, STR_RES[si]);
+<span class="kw">const</span> aRes = <span class="fn">mkBQ</span>(<span class="str">'peaking'</span>, <span class="num">510</span>, <span class="num">1.5</span>, <span class="fn">Math.round</span>(STR_RES[si] * <span class="num">0.45</span>));
+<span class="kw">const</span> pres = <span class="fn">mkBQ</span>(<span class="str">'peaking'</span>, <span class="num">1800</span>, <span class="num">1.0</span>, <span class="num">2</span>);
+<span class="kw">const</span> lpf = <span class="fn">mkBQ</span>(<span class="str">'lowpass'</span>, STR_LP[si], <span class="num">0.55</span>);</pre>
+
+    <p>This was one of the most important design choices in the project. The oscillator layer creates the raw string, but the filters create the instrument. The lower strings use darker low-pass cutoffs and stronger body resonance. The higher strings are brighter and less body-heavy. This let the four strings have different identities instead of sounding like the same oscillator transposed.</p>
+
+    <h2>Bow Strokes as Envelope Design</h2>
+    <p>The bow strokes are implemented as different envelope parameters:</p>
+
+<pre><span class="kw">const</span> STROKES = {
+  detache:  { a:<span class="num">.03</span>,  d:<span class="num">.04</span>, s:<span class="num">.88</span>, r:<span class="num">.10</span>, dur:<span class="kw">null</span> },
+  legato:   { a:<span class="num">.10</span>,  d:<span class="num">.02</span>, s:<span class="num">.95</span>, r:<span class="num">.20</span>, dur:<span class="kw">null</span> },
+  staccato: { a:<span class="num">.02</span>,  d:<span class="num">.06</span>, s:<span class="num">.55</span>, r:<span class="num">.04</span>, dur:<span class="num">.30</span> },
+  spiccato: { a:<span class="num">.01</span>,  d:<span class="num">.04</span>, s:<span class="num">.35</span>, r:<span class="num">.05</span>, dur:<span class="num">.18</span> },
+  martele:  { a:<span class="num">.005</span>, d:<span class="num">.12</span>, s:<span class="num">.60</span>, r:<span class="num">.08</span>, dur:<span class="num">.45</span> },
+  tremolo:  { a:<span class="num">.01</span>,  d:<span class="num">.02</span>, s:<span class="num">.68</span>, r:<span class="num">.04</span>, dur:<span class="kw">null</span> },
+};</pre>
+
+    <p>This part of the project made me realize how much articulation can be communicated by amplitude behavior alone. Détaché and legato use sustained envelopes, while staccato and spiccato auto-stop quickly. Martelé has a sharper attack and then a held body. Tremolo uses a separate amplitude LFO to create the repeated bow-stroke shimmer.</p>
+
+<pre><span class="kw">function</span> <span class="fn">applyTremolo</span>(master, gv) {
+  <span class="kw">const</span> lfo = actx.<span class="fn">createOscillator</span>();
+  lfo.type = <span class="str">'sine'</span>;
+  lfo.frequency.value = <span class="num">9</span>;
+
+  <span class="kw">const</span> dep = <span class="fn">mkGn</span>(gv * <span class="num">0.28</span>);
+  lfo.<span class="fn">connect</span>(dep);
+  dep.<span class="fn">connect</span>(master.gain);
+}</pre>
+
+    <p>This is not a complete model of bow pressure or bow speed, but it creates a useful perceptual mapping: selecting a different bow stroke changes the temporal shape of the sound in a way that matches the musical label.</p>
+
+    <h2>Vibrato as Frequency Modulation</h2>
+    <p>Vibrato is implemented with a sine LFO around 5.5 Hz:</p>
+
+<pre>vibLFO = <span class="fn">mkOsc</span>(<span class="str">'sine'</span>, <span class="num">5.5</span>);
+<span class="kw">const</span> vd = <span class="fn">mkGn</span>(st.vib * freq * <span class="num">0.00025</span>);
+vibLFO.<span class="fn">connect</span>(vd);
+[osc1, osc2, sub].<span class="fn">forEach</span>(o =&gt; vd.<span class="fn">connect</span>(o.frequency));</pre>
+
+    <p>The depth is proportional to frequency, so vibrato scales with pitch instead of applying the same absolute frequency offset everywhere. This made the vibrato feel more natural across the instrument. A fixed frequency deviation can sound too extreme on low notes or too weak on high notes, depending on the setting.</p>
+
+    <p>This was also a good example of using WebAudio modulation directly. Rather than updating oscillator frequency manually in JavaScript, the LFO is connected into the audio graph. That keeps the modulation smooth and avoids relying on the UI thread for audio-rate changes.</p>
+
+    <h2>Visual Feedback and Instrument Feel</h2>
+    <p>The visual cello is not just decoration. The strings are SVG paths, and the selected string animates when it is played. Each string is represented as a quadratic Bezier curve, and the vibration is created by moving the curve’s control point.</p>
+
+    <p>For plucked notes, the animation is an exponentially decaying sine:</p>
+
+<pre><span class="kw">const</span> a = <span class="num">9</span> * <span class="fn">Math.exp</span>(-t * <span class="num">3</span>) * <span class="fn">Math.sin</span>(t * <span class="num">26</span>);</pre>
+
+    <p>For bowed notes, the animation is sustained and slightly irregular:</p>
+
+<pre><span class="kw">const</span> a = <span class="num">1.9</span> * <span class="fn">Math.sin</span>(ph * <span class="num">18</span>) * (<span class="num">0.7</span> + <span class="num">0.3</span> * <span class="fn">Math.sin</span>(ph * <span class="num">4.7</span>));</pre>
+
+    <p>This visual layer helped the instrument feel responsive. When the sound starts, the string moves; when the bow is active, the bow graphic appears; when the note stops, the visual state resets. That kind of feedback matters in an interactive sound project because the user needs to understand what their gesture is doing.</p>
+
+    <h2>Modeling Imperfection: The Wolf Note Warning</h2>
+    <p>One small feature I liked adding was the wolf note warning. In the code, the app checks whether the selected note is on the G string and falls in a specific frequency range:</p>
+
+<pre><span class="fn">document.getElementById</span>(<span class="str">'wolf'</span>).style.display =
+  (st.str === <span class="num">1</span> &amp;&amp; hz &gt;= <span class="num">182</span> &amp;&amp; hz &lt;= <span class="num">212</span>) ? <span class="str">'block'</span> : <span class="str">'none'</span>;</pre>
+
+    <p>This does not actually simulate a wolf tone acoustically, but it points toward one of the most interesting things about real instruments: they are not perfectly even across their range. Some notes are unstable, some resonate strongly, and some require the player to adjust. Including the warning made the model feel less like a clean synthesizer and more like an instrument with quirks.</p>
+
+    <h2>Interaction Design</h2>
+    <p>I wanted the project to be playable without forcing the user to click every control. The app supports mouse input, clicking strings directly on the cello, using the space bar to play, using number keys to switch strings, and using Q W E R T to select notes within the current hand position.</p>
+
+    <div class="music-ex"><span class="op-tag">Controls</span><span class="notes">1–4 switch strings · Q W E R T choose notes · Space plays the selected note</span></div>
+
+    <p>This made the interface feel closer to performance. It is still not a real cello interface, but it has enough immediacy that the user can explore the relationship between string, note, bow stroke, dynamic level, and vibrato without constantly breaking the flow.</p>
+
+    <h2>Notes for Next Time</h2>
+    <p>The biggest limitation is that the bowed synthesis is still mostly a perceptual model. It gives a convincing bowed tone, but it does not simulate the full nonlinear stick-slip interaction between bow and string. A more advanced version could model bow pressure, bow velocity, and contact point as continuous parameters.</p>
+
+    <p>I would also like to make the wolf note actually affect the audio instead of only displaying a warning. For example, the model could introduce amplitude beating, pitch instability, or a resonant feedback peak near the wolf range.</p>
+
+    <p>Another possible extension would be phrase-level playing. Right now the instrument is mostly note-by-note. Adding a sequencer or gesture recorder would make it possible to compare different articulations across a musical line, not just across individual notes.</p>
+
+    <h2>Conclusion</h2>
+    <p>Building this project taught me that convincing instrument synthesis is not about one perfect algorithm. It is about combining many imperfect models: a pitch mapping, an excitation model, a resonant body, envelopes, modulation, noise, visual feedback, and interaction design.</p>
+
+    <p>The pluck mode uses a more traditional physical-modeling approach through Karplus-Strong. The bow mode uses a hybrid oscillator and filter design to approximate continuous bowed sound. Neither one fully recreates a cello, but together they create a playable system where computational choices correspond to musical behaviors.</p>
+
+    <p>That boundary between physical model and musical interface is what made this project interesting. The WebAudio graph produced the sound, but the design problem was larger than the graph itself: how to make the user feel like they are controlling an instrument rather than triggering isolated audio events.</p>
+  </div>
+
+  <footer>
+    COMS 3430 — Computational Sound &nbsp;·&nbsp; Spring 2026 &nbsp;·&nbsp; Final Project Blog Post &nbsp;·&nbsp; <a href="https://lotbates.github.io/CompSoundFinal/">Launch Interactive Cello →</a>
+  </footer>
+</body>
+</html>
